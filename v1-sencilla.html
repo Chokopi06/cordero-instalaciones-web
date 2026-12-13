@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cordero Instal·lacions</title>
+<meta name="claude:search" content="Web d'una empresa d'instal·lacions de Barcelona: aigua, calefacció, llum i reformes. Pàgina única en català i castellà amb botó de WhatsApp, galeria de treballs i formulari de pressupost. Estil d'esquema tècnic amb línies de colors com canonades.">
+<meta name="description" content="Instal·ladors certificats d'aigua, gas i electricitat, calefacció i reformes en general a Barcelona i voltants. Demana pressupost per WhatsApp al 654 24 15 96.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#161616);--ink:light-dark(#000,#f2f2f0);--soft:light-dark(#4a4a48,#b9b9b5);
+--band:light-dark(#d9d9d5,#262625);--line:light-dark(#000,#f2f2f0);
+--aigua:#1c64b5;--calor:#d2382b;--llum:#f2b600;--reforma:light-dark(#000,#f2f2f0);--wa:#1faa53;
+--pend:light-dark(#fff3b0,#5a4a00)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--aigua);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2,h3{font-stretch:112%;font-variation-settings:"wdth" 112;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5.2vw,58px);font-weight:850}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:.5em}
+h3{font-size:22px;font-weight:750}
+p{margin:0 0 1em;max-width:62ch}
+.pend{background:var(--pend);padding:0 .25em;border-radius:3px}
+
+/* cabecera */
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.logo b{font-size:34px;font-weight:900;font-variation-settings:"wdth" 125;letter-spacing:-.04em;line-height:1}
+.logo span{font-size:12px;line-height:1.15;font-weight:700;font-variation-settings:"wdth" 110}
+nav{display:flex;gap:20px;font-weight:600;font-size:15px}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.lang{display:flex;border:2px solid var(--line);border-radius:6px;overflow:hidden}
+.lang button{font:700 14px Archivo,sans-serif;background:none;color:var(--ink);border:0;padding:8px 10px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:860px){nav{display:none}}
+
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 17px Archivo,sans-serif;text-decoration:none;border-radius:8px;padding:14px 22px;min-height:52px;border:2px solid var(--line);cursor:pointer;background:var(--bg);color:var(--ink)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn svg{width:22px;height:22px;flex:none}
+.btn:hover{filter:brightness(.93)}
+
+/* portada */
+.hero{background:var(--band)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(36px,6vw,72px)}
+.hero p{font-size:19px;margin:20px 0 28px;color:var(--soft)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.tel{margin-top:22px;font-size:15px;color:var(--soft)}
+.tel strong{color:var(--ink);font-size:24px;font-variation-settings:"wdth" 112;display:block}
+.schema{width:100%;height:auto;display:block}
+.schema path{fill:none;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+.schema .draw{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 1.6s cubic-bezier(.6,0,.3,1) forwards}
+.schema .d2{animation-delay:.15s}.schema .d3{animation-delay:.3s}.schema .d4{animation-delay:.45s}
+.schema text{font:700 19px Archivo,sans-serif;fill:var(--ink)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.schema .draw{animation:none;stroke-dashoffset:0}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.schema{max-width:460px;margin:0 auto}}
+
+section{padding-block:clamp(48px,7vw,88px)}
+.lead{font-size:19px;color:var(--soft)}
+
+/* servicios */
+.serv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,36px);margin-top:36px}
+.serv article{border-top:11px solid var(--c);border-radius:6px 6px 0 0;padding-top:18px}
+.serv svg{width:40px;height:40px;margin-bottom:10px}
+.serv p{font-size:16px;color:var(--soft);margin-top:8px}
+@media(max-width:900px){.serv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.serv{grid-template-columns:1fr}}
+
+/* galería */
+.gal{background:#000;color:#f2f2f0}
+.gal .lead{color:#b9b9b5}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:32px}
+.grid figure{margin:0;aspect-ratio:4/3;border:2px dashed #6a6a66;border-radius:6px;display:grid;place-items:center;color:#8a8a86;font-size:15px;text-align:center;padding:12px;overflow:hidden}
+.grid figure img{width:100%;height:100%;object-fit:cover}
+
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px;counter-reset:s}
+.steps li{list-style:none;border-left:4px solid var(--line);padding:4px 0 4px 18px}
+.steps li::before{counter-increment:s;content:counter(s);display:block;font-weight:900;font-size:40px;line-height:1;font-variation-settings:"wdth" 125;margin-bottom:8px}
+.steps{padding:0}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:1fr}}
+
+/* formulario */
+.form{background:var(--band)}
+.form .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:6px;font-weight:650;font-size:15px}
+label.full{grid-column:1/-1}
+input,select,textarea{font:16px Archivo,sans-serif;padding:12px 14px;min-height:48px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:120px;resize:vertical}
+form .btn{grid-column:1/-1;justify-self:start}
+.hint{grid-column:1/-1;font-size:14px;color:var(--soft);margin:0}
+.err{color:var(--calor);font-weight:650;grid-column:1/-1;margin:0}
+@media(max-width:760px){.form .wrap{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:24px 0 0}
+dt{font-weight:700}dd{margin:0}
+
+footer{background:#000;color:#f2f2f0;padding-block:40px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer a{color:#f2f2f0}
+
+.float{position:fixed;right:16px;bottom:16px;z-index:20;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.float svg{width:32px;height:32px}
+@media(min-width:861px){.float{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#inici" aria-label="Cordero Instalaciones & Servicios, inici">
+      <b>CIS</b><span>CORDERO<br>Instalaciones &amp; Servicios</span>
+    </a>
+    <nav>
+      <a href="#serveis" data-i="nav1">Serveis</a>
+      <a href="#treballs" data-i="nav2">Treballs</a>
+      <a href="#pressupost" data-i="nav3">Pressupost</a>
+      <a href="#contacte" data-i="nav4">Contacte</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma">
+      <button type="button" data-l="ca" aria-pressed="true">CA</button>
+      <button type="button" data-l="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</header>
+
+<main id="inici">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1 data-i="h1">Instal·ladors certificats d'aigua, gas i electricitat a Barcelona</h1>
+      <p data-i="hp">També fem calefacció i reformes en general. Tenim la base a Barcelona i treballem en un radi ampli al voltant. Explica'ns què necessites i et passem pressupost.</p>
+      <div class="ctas">
+        <a class="btn wa" href="https://wa.me/34654241596" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.1 1.1-1.1 2.7 1.2 3.1 1.3 3.3 2.3 3.5 5.5 4.9c2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.5-.4Z"/></svg><span data-i="cta1">Escriu-nos per WhatsApp</span></a>
+        <a class="btn" href="#pressupost" data-i="cta2">Demana pressupost</a>
+      </div>
+      <div class="tel"><span data-i="tel">WhatsApp i telèfon</span><strong>654 24 15 96</strong></div>
+    </div>
+
+    <svg class="schema" viewBox="0 0 560 420" role="img" aria-labelledby="schemaT">
+      <title id="schemaT" data-i="svgt">Esquema de quatre línies d'instal·lació: aigua, calefacció, llum i reformes</title>
+      <path class="draw" stroke="var(--aigua)" d="M20 400 V70 H330"/>
+      <path class="draw d2" stroke="var(--calor)" d="M48 400 V160 H250 V150 H330"/>
+      <path class="draw d3" stroke="var(--llum)" d="M76 400 V250 H200 V240 H330"/>
+      <path class="draw d4" stroke="var(--reforma)" d="M104 400 V340 H330"/>
+      <g>
+        <circle cx="355" cy="70" r="22" fill="var(--aigua)"/><path d="M355 58c-6 8-9 12-9 16a9 9 0 0 0 18 0c0-4-3-8-9-16Z" fill="#fff" stroke="none"/>
+        <text x="392" y="77" data-i="s1">Aigua</text>
+        <circle cx="355" cy="150" r="22" fill="var(--calor)"/><g stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M346 141v18M352 141v18M358 141v18M364 141v18" style="stroke-width:3.5"/></g>
+        <text x="392" y="157" data-i="s2">Calefacció</text>
+        <circle cx="355" cy="240" r="22" fill="var(--llum)"/><path d="M355 227a8 8 0 0 0-5 14v4h10v-4a8 8 0 0 0-5-14Zm-4 21h8v3h-8z" fill="#000" stroke="none"/>
+        <text x="392" y="247" data-i="s3">Llum</text>
+        <circle cx="355" cy="340" r="22" fill="var(--reforma)"/><path d="M344 348l12-12 6 6-12 12Zm14-14 6-6 4 4-6 6Z" fill="var(--bg)" stroke="none"/>
+        <text x="392" y="347" data-i="s4">Reformes</text>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<section id="serveis">
+  <div class="wrap">
+    <h2 data-i="sh">Què fem</h2>
+    <p class="lead" data-i="sl">Quatre oficis en una sola empresa: si la feina en toca més d'un, ho coordinem nosaltres.</p>
+    <div class="serv">
+      <article style="--c:var(--aigua)">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4C13 14 9 19 9 25a11 11 0 0 0 22 0c0-6-4-11-11-21Z" fill="var(--aigua)"/></svg>
+        <h3 data-i="s1">Aigua</h3>
+        <p data-i="s1p">Fontaneria: canonades, aixetes, escalfadors, banys i cuines. Instal·lacions noves i reparacions.</p>
+      </article>
+      <article style="--c:var(--calor)">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="8" width="30" height="24" rx="3" fill="var(--calor)"/><path d="M13 12v16M20 12v16M27 12v16" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3 data-i="s2">Calefacció</h3>
+        <p data-i="s2p">Instal·lacions de gas, calderes i radiadors: muntatge, reparació i manteniment.</p>
+      </article>
+      <article style="--c:var(--llum)">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4a11 11 0 0 0-7 19.5V29h14v-5.5A11 11 0 0 0 20 4Zm-6 28h12v4H14z" fill="var(--llum)"/></svg>
+        <h3 data-i="s3">Llum</h3>
+        <p data-i="s3p">Instal·lacions elèctriques: quadres, endolls, punts de llum i il·luminació.</p>
+      </article>
+      <article style="--c:var(--reforma)">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30 22 14l6 6-16 16H6Zm19-19 6-6 6 6-6 6Z" fill="var(--reforma)"/></svg>
+        <h3 data-i="s4">Reformes en general</h3>
+        <p data-i="s4p">Reformes de banys, cuines i habitatges, amb les instal·lacions incloses.</p>
+      </article>
+    </div>
+    <p class="hint" style="margin-top:20px"><span class="pend" data-i="pend1">Pendent: revisar amb l'empresa els exemples de cada servei.</span></p>
+  </div>
+</section>
+
+<section id="treballs" class="gal">
+  <div class="wrap">
+    <h2 data-i="gh">Treballs fets</h2>
+    <p class="lead" data-i="gl">Algunes de les instal·lacions i reformes que hem fet.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="com">
+  <div class="wrap">
+    <h2 data-i="ph">Com demanar una feina</h2>
+    <ol class="steps">
+      <li><h3 data-i="p1">Explica'ns què passa</h3><p data-i="p1p">Per WhatsApp o amb el formulari. Si pots, envia'ns fotos: ens ajuden a entendre la feina.</p></li>
+      <li><h3 data-i="p2">Et passem pressupost</h3><p data-i="p2p">Et responem amb el preu i el que inclou la feina.</p></li>
+      <li><h3 data-i="p3">Acordem el dia</h3><p data-i="p3p">Quan l'acceptis, quedem el dia i l'hora que et vagi bé.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="pressupost" class="form">
+  <div class="wrap">
+    <div>
+      <h2 data-i="fh">Demana pressupost</h2>
+      <p class="lead" data-i="fl">Omple el formulari i s'obrirà WhatsApp amb el missatge ja escrit. Només l'has d'enviar.</p>
+      <div id="contacte">
+        <dl>
+          <dt>WhatsApp</dt><dd><a href="https://wa.me/34654241596">654 24 15 96</a></dd>
+          <dt data-i="zt">Zona</dt><dd data-i="zd">Barcelona i un radi ampli al voltant</dd>
+          <dt data-i="ht">Horari</dt><dd><span data-i="hd">De dilluns a divendres, de XX:XX a XX:XX</span></dd>
+        </dl>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <label><span data-i="f1">Nom</span><input id="nom" name="nom" autocomplete="name" required></label>
+      <label><span data-i="f2">Població</span><input id="pob" name="poblacio" autocomplete="address-level2" required></label>
+      <label class="full"><span data-i="f3">Servei</span>
+        <select id="srv" name="servei">
+          <option data-i="s1" value="Aigua">Aigua</option>
+          <option data-i="s2" value="Calefacció">Calefacció</option>
+          <option data-i="s3" value="Llum">Llum</option>
+          <option data-i="s4" value="Reformes">Reformes en general</option>
+          <option data-i="s5" value="Altres">Altres / no ho sé</option>
+        </select>
+      </label>
+      <label class="full"><span data-i="f4">Què necessites?</span><textarea id="msg" name="missatge" required></textarea></label>
+      <p class="err" id="err" hidden></p>
+      <button class="btn wa" type="submit"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Z"/></svg><span data-i="fb">Enviar per WhatsApp</span></button>
+      <p class="hint" data-i="fn">Les fotos les pots afegir després, al mateix xat de WhatsApp.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Cordero Instalaciones &amp; Servicios S.L.</strong><br><span class="pend" style="color:#000" data-i="nif">NIF: pendent</span></div>
+    <div><a href="#" data-i="legal">Avís legal</a> · <a href="#" data-i="priv">Privacitat</a> · <a href="#" data-i="cook">Galetes</a></div>
+  </div>
+</footer>
+
+<a class="float" href="https://wa.me/34654241596" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Z"/></svg></a>
+
+<script>
+{
+const T={
+es:{nav1:"Servicios",nav2:"Trabajos",nav3:"Presupuesto",nav4:"Contacto",
+h1:"Instaladores certificados de agua, gas y electricidad en Barcelona",
+hp:"También hacemos calefacción y reformas en general. Tenemos la base en Barcelona y trabajamos en un radio amplio alrededor. Cuéntanos qué necesitas y te pasamos presupuesto.",
+cta1:"Escríbenos por WhatsApp",cta2:"Pide presupuesto",tel:"WhatsApp y teléfono",
+svgt:"Esquema de cuatro líneas de instalación: agua, calefacción, luz y reformas",
+s1:"Agua",s2:"Calefacción",s3:"Luz",s4:"Reformas en general",s5:"Otros / no lo sé",
+sh:"Qué hacemos",sl:"Cuatro oficios en una sola empresa: si el trabajo toca más de uno, lo coordinamos nosotros.",
+s1p:"Fontanería: tuberías, grifos, calentadores, baños y cocinas. Instalaciones nuevas y reparaciones.",
+s2p:"Instalaciones de gas, calderas y radiadores: montaje, reparación y mantenimiento.",
+s3p:"Instalaciones eléctricas: cuadros, enchufes, puntos de luz e iluminación.",
+s4p:"Reformas de baños, cocinas y viviendas, con las instalaciones incluidas.",
+pend1:"Pendiente: revisar con la empresa los ejemplos de cada servicio.",
+gh:"Trabajos realizados",gl:"Algunas de las instalaciones y reformas que hemos hecho.",
+ph:"Cómo pedir un trabajo",
+p1:"Cuéntanos qué pasa",p1p:"Por WhatsApp o con el formulario. Si puedes, mándanos fotos: nos ayudan a entender el trabajo.",
+p2:"Te pasamos presupuesto",p2p:"Te respondemos con el precio y lo que incluye el trabajo.",
+p3:"Acordamos el día",p3p:"Cuando lo aceptes, quedamos el día y la hora que te vaya bien.",
+fh:"Pide presupuesto",fl:"Rellena el formulario y se abrirá WhatsApp con el mensaje ya escrito. Solo tienes que enviarlo.",
+zt:"Zona",zd:"Barcelona y un radio amplio alrededor",ht:"Horario",hd:"De lunes a viernes, de XX:XX a XX:XX",
+f1:"Nombre",f2:"Población",f3:"Servicio",f4:"¿Qué necesitas?",fb:"Enviar por WhatsApp",
+fn:"Las fotos las puedes añadir después, en el mismo chat de WhatsApp.",
+nif:"NIF: pendiente",legal:"Aviso legal",priv:"Privacidad",cook:"Cookies",
+foto:"Foto pendiente",err:"Rellena tu nombre, la población y qué necesitas.",
+wa:(n,p,s,m)=>`Hola, soy ${n} (${p}). Quería pedir presupuesto de ${s}: ${m}`}
+};
+/* guarda el catalán que ya está en el HTML */
+T.ca={};
+document.querySelectorAll('[data-i]').forEach(e=>{T.ca[e.dataset.i]??=e.textContent});
+Object.assign(T.ca,{foto:"Foto pendent",err:"Omple el nom, la població i què necessites.",
+wa:(n,p,s,m)=>`Hola, sóc ${n} (${p}). Voldria demanar pressupost de ${s}: ${m}`});
+
+/* galería: añadir aquí las fotos, p. ej. {src:"img/galeria/bany-1.jpg",ca:"Bany reformat",es:"Baño reformado"} */
+const fotos=[];
+const huecos=8;
+let lang='ca';
+
+function gal(){
+  const g=document.getElementById('grid');
+  const items=fotos.map(f=>`<figure><img src="${f.src}" alt="${f[lang]||''}" loading="lazy"></figure>`);
+  while(items.length<huecos)items.push(`<figure>${T[lang].foto}</figure>`);
+  g.innerHTML=items.join('');
+}
+function set(l){
+  lang=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-i]').forEach(e=>{const v=T[l][e.dataset.i];if(typeof v==='string')e.textContent=v});
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  document.title=l==='es'?'Cordero Instalaciones':'Cordero Instal·lacions';
+  gal();
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.l)));
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+set(saved||((navigator.language||'').startsWith('es')?'es':'ca'));
+
+document.getElementById('f').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const err=document.getElementById('err');
+  if(!v('nom')||!v('pob')||!v('msg')){err.textContent=T[lang].err;err.hidden=false;return}
+  err.hidden=true;
+  const s=document.getElementById('srv');
+  const txt=T[lang].wa(v('nom'),v('pob'),s.options[s.selectedIndex].text.toLowerCase(),v('msg'));
+  window.location.href='https://wa.me/34654241596?text='+encodeURIComponent(txt);
+});
+}
+</script>
+</body>
+</html>
