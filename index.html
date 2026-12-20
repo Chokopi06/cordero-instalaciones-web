@@ -13,7 +13,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#fff,#161616);--ink:light-dark(#000,#f2f2f0);--soft:light-dark(#4a4a48,#b9b9b5);
 --band:light-dark(#d9d9d5,#262625);--line:light-dark(#000,#f2f2f0);
---aigua:#1c64b5;--calor:#d2382b;--llum:#f2b600;--gris:#d9d9d5;--wa:#1faa53;--pend:#fff3b0}
+--aigua:#1c64b5;--calor:#d2382b;--llum:#f2b600;--clima:#2fb3c9;--gris:#d9d9d5;--wa:#1faa53;--pend:#fff3b0}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -82,6 +82,7 @@ nav a{text-decoration:none;padding:8px 0}nav a:hover{text-decoration:underline}
 .svc .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:center}
 .svc:nth-child(even) .art{order:-1}
 .svc h3{font-size:clamp(40px,6vw,76px);font-weight:900;font-variation-settings:"wdth" 120;margin-bottom:.3em}
+.svc h3.sm{font-size:clamp(34px,4.6vw,60px)}
 .svc p{font-size:19px}
 .svc ul{list-style:none;padding:0;margin:0 0 28px;display:flex;flex-wrap:wrap;gap:8px}
 .svc li{border:2px solid currentColor;border-radius:40px;padding:5px 14px;font-weight:650;font-size:15px}
@@ -108,6 +109,14 @@ nav a{text-decoration:none;padding:8px 0}nav a:hover{text-decoration:underline}
 .facts p{font-size:16px;color:var(--soft);margin:0}
 @media(max-width:860px){.facts{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.facts{grid-template-columns:1fr}}
+
+.qui .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.qui figure{margin:0;border:2px solid var(--line);padding:clamp(24px,3vw,36px);background:var(--band)}
+.qui figcaption{font-size:18px;color:var(--ink)}
+.qui figcaption a{display:inline-block;margin-top:14px;font-weight:750}
+.tag{display:inline-block;background:#000;color:#fff;font-weight:750;font-size:14px;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;margin-bottom:14px}
+.qui ul{padding-left:1.2em;margin:0;font-size:20px}.qui li{margin-bottom:.5em}
+@media(max-width:820px){.qui .wrap{grid-template-columns:1fr}}
 
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:40px 0 0;padding:0;counter-reset:s}
 .steps li{list-style:none;position:relative;padding-top:84px}
@@ -166,6 +175,7 @@ footer a{color:#fff;margin-right:14px}
     <nav>
       <a href="#serveis" data-i="nav1">Serveis</a>
       <a href="#treballs" data-i="nav2">Treballs</a>
+      <a href="#qui" data-i="nav6">Qui som</a>
       <a href="#preguntes" data-i="nav5">Preguntes</a>
       <a href="#pressupost" data-i="nav3">Pressupost</a>
     </nav>
@@ -199,7 +209,7 @@ footer a{color:#fff;margin-right:14px}
   </svg>
   <div class="wrap">
     <h1 data-i="h1">Aigua, gas i llum. Ben fet.</h1>
-    <p data-i="hp">Instal·ladors certificats a Barcelona i un radi ampli al voltant. També calefacció i reformes en general: una sola empresa per a tota la feina.</p>
+    <p data-i="hp">Instal·ladors certificats a Barcelona i un radi ampli al voltant. També calefacció, climatització i reformes en general: una sola empresa per a tota la feina.</p>
     <div class="ctas">
       <a class="btn wa" href="#" data-off><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#wa"/></svg><span data-i="cta1">Escriu-nos per WhatsApp</span></a>
       <a class="btn" href="#pressupost" data-i="cta2">Demana pressupost</a>
@@ -222,7 +232,7 @@ footer a{color:#fff;margin-right:14px}
 <section id="serveis">
   <div class="wrap intro">
     <h2 data-i="sh">Què fem</h2>
-    <p class="lead" data-i="sl">Quatre oficis en una sola empresa. Si la feina en toca més d'un, ho coordinem nosaltres.</p>
+    <p class="lead" data-i="sl">Cinc oficis en una sola empresa. Si la feina en toca més d'un, ho coordinem nosaltres.</p>
     <p><span class="pend" data-i="pend1">Pendent: revisar amb l'empresa els exemples de cada servei.</span></p>
   </div>
   <div id="svcs"></div>
@@ -237,12 +247,29 @@ footer a{color:#fff;margin-right:14px}
   </div>
 </section>
 
+<section id="qui" class="qui">
+  <div class="wrap">
+    <div>
+      <h2 data-i="ah">Qui som</h2>
+      <ul>
+        <li data-i="a1">Tenim XX anys d'experiència en el sector.</li>
+        <li data-i="a2">Som membres del Gremi d'Instal·ladors de Barcelona.</li>
+        <li data-i="a3">Parlaràs directament amb qui farà la feina.</li>
+      </ul>
+    </div>
+    <figure>
+      <span class="tag" data-i="tv">Ens has vist a TVE</span>
+      <figcaption><span data-i="tvc">L'Òscar a L'Informatiu de La 1 (TVE), en un reportatge sobre la demanda d'aires condicionats i ventiladors.</span> <a href="https://www.rtve.es/play/videos/linformatiu/dispara-venda-daires-condicionats-ventiladors/16650215/" target="_blank" rel="noopener" data-i="tvl">Veure el reportatge a RTVE Play</a></figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="why">
   <div class="wrap">
     <h2 data-i="wh">Per què nosaltres</h2>
     <div class="facts">
       <div><strong data-i="w1">Certificats</strong><p data-i="w1p">Instal·ladors certificats d'aigua, gas i electricitat.</p></div>
-      <div><strong data-i="w2">Tot en un</strong><p data-i="w2p">Aigua, calefacció, llum i reformes amb el mateix equip.</p></div>
+      <div><strong data-i="w2">Tot en un</strong><p data-i="w2p">Aigua, calefacció, llum, climatització i reformes amb el mateix equip.</p></div>
       <div><strong data-i="w3">Barcelona i voltants</strong><p data-i="w3p">Tenim la base a Barcelona i treballem en un radi ampli.</p></div>
       <div><strong><span class="pend">XX</span> <span data-i="w4">anys</span></strong><p data-i="w4p">D'experiència en el sector.</p></div>
       <div><strong data-i="w5">Pressupost</strong><p><span class="pend" data-i="w5p">Pendent: confirmar si és gratuït i sense compromís.</span></p></div>
@@ -329,22 +356,29 @@ const S=[
   d:['Instal·lacions elèctriques: quadres, endolls, punts de llum i il·luminació.','Instalaciones eléctricas: cuadros, enchufes, puntos de luz e iluminación.'],
   l:[['Quadres elèctrics','Cuadros eléctricos'],['Endolls','Enchufes'],['Il·luminació','Iluminación'],['Avaries','Averías']],
   art:'<path d="M200 50a110 110 0 0 0-66 198V290h132v-42A110 110 0 0 0 200 50Z" fill="#000"/><rect x="140" y="305" width="120" height="22" rx="8" fill="#000"/><rect x="155" y="337" width="90" height="22" rx="8" fill="#000"/><path d="M215 100l-55 90h45l-20 70 60-100h-45z" fill="#f2b600"/>'},
+ {k:'clima',c:'var(--clima)',t:'#000',b:'dark',n:['Climatització','Climatización'],sm:1,
+  d:['Instal·lació d\'aire condicionat, ventiladors de sostre i electrodomèstics de casa.','Instalación de aire acondicionado, ventiladores de techo y electrodomésticos del hogar.'],
+  l:[['Aire condicionat','Aire acondicionado'],['Ventiladors de sostre','Ventiladores de techo'],['Electrodomèstics','Electrodomésticos']],
+  art:'<rect x="50" y="90" width="300" height="120" rx="20" fill="#000"/><path d="M90 175h220" stroke="#2fb3c9" stroke-width="14" stroke-linecap="round"/><g stroke="#000" stroke-width="16" stroke-linecap="round" fill="none"><path d="M120 250c-20 30 20 50 0 80M200 250c-20 30 20 50 0 80M280 250c-20 30 20 50 0 80"/></g>'},
  {k:'reforma',c:'#000',t:'#fff',b:'inv',n:['Reformes en general','Reformas en general'],
   d:['Reformes de banys, cuines i habitatges, amb les instal·lacions incloses.','Reformas de baños, cocinas y viviendas, con las instalaciones incluidas.'],
   l:[['Banys','Baños'],['Cuines','Cocinas'],['Pisos sencers','Pisos completos'],['Locals','Locales']],
   art:'<path d="M70 300 230 140l60 60-160 160H70Z" fill="#fff"/><path d="M250 120l50-50 60 60-50 50Z" fill="#d9d9d5"/><rect x="60" y="340" width="280" height="22" rx="8" fill="#f2b600"/>'}
 ];
-const T={es:{nav1:"Servicios",nav2:"Trabajos",nav3:"Presupuesto",nav5:"Preguntas",
+const T={es:{nav1:"Servicios",nav2:"Trabajos",nav3:"Presupuesto",nav5:"Preguntas",nav6:"Quiénes somos",
 h1:"Agua, gas y luz. Bien hecho.",
-hp:"Instaladores certificados en Barcelona y un radio amplio alrededor. También calefacción y reformas en general: una sola empresa para todo el trabajo.",
+hp:"Instaladores certificados en Barcelona y un radio amplio alrededor. También calefacción, climatización y reformas en general: una sola empresa para todo el trabajo.",
 cta1:"Escríbenos por WhatsApp",cta2:"Pide presupuesto",c1:"Agua certificado",c2:"Gas certificado",c3:"Electricidad certificado",
 st:"Cuéntanos el trabajo y te enviamos presupuesto",
-sh:"Qué hacemos",sl:"Cuatro oficios en una sola empresa. Si el trabajo toca más de uno, lo coordinamos nosotros.",
+sh:"Qué hacemos",sl:"Cinco oficios en una sola empresa. Si el trabajo toca más de uno, lo coordinamos nosotros.",
 pend1:"Pendiente: revisar con la empresa los ejemplos de cada servicio.",
 gh:"Trabajos realizados",gl:"Algunas de las instalaciones y reformas que hemos hecho.",
-wh:"Por qué nosotros",w1:"Certificados",w1p:"Instaladores certificados de agua, gas y electricidad.",w2:"Todo en uno",w2p:"Agua, calefacción, luz y reformas con el mismo equipo.",
+wh:"Por qué nosotros",w1:"Certificados",w1p:"Instaladores certificados de agua, gas y electricidad.",w2:"Todo en uno",w2p:"Agua, calefacción, luz, climatización y reformas con el mismo equipo.",
 w3:"Barcelona y alrededores",w3p:"Tenemos la base en Barcelona y trabajamos en un radio amplio.",w4:"años",w4p:"De experiencia en el sector.",
 w5:"Presupuesto",w5p:"Pendiente: confirmar si es gratuito y sin compromiso.",w6:"Urgencias",w6p:"Pendiente: confirmar si se atienden.",
+ah:"Quiénes somos",
+a1:"Tenemos XX años de experiencia en el sector.",a2:"Somos miembros del Gremi d'Instal·ladors de Barcelona.",a3:"Hablarás directamente con quien hará el trabajo.",
+tv:"Nos has visto en TVE",tvl:"Ver el reportaje en RTVE Play",tvc:"Òscar en L'Informatiu de La 1 (TVE), en un reportaje sobre la demanda de aires acondicionados y ventiladores.",
 ph:"Cómo pedir un trabajo",p1:"Cuéntanos qué pasa",p1p:"Por WhatsApp o con el formulario. Si puedes, mándanos fotos: nos ayudan a entender el trabajo.",
 p2:"Te pasamos presupuesto",p2p:"Te respondemos con el precio y lo que incluye el trabajo.",p3:"Acordamos el día",p3p:"Cuando lo aceptes, quedamos el día y la hora que te vaya bien.",
 qh:"Preguntas frecuentes",q1:"¿Dónde trabajáis?",q1p:"Tenemos la base en Barcelona y trabajamos en un radio amplio alrededor. Dinos tu población y te confirmamos si llegamos.",
@@ -364,7 +398,7 @@ wa:(n,p,s,m)=>`Hola, sóc ${n} (${p}). Voldria demanar pressupost de ${s}: ${m}`
 
 /* galería: añade fotos aquí, p. ej. {src:"img/galeria/bany-1.jpg",s:"reforma",ca:"Bany reformat",es:"Baño reformado"} */
 const fotos=[];
-const huecos=['reforma','aigua','llum','calor','aigua','reforma','llum','calor'];
+const huecos=['reforma','aigua','llum','calor','clima','reforma','llum','calor'];
 let lang='ca',filt='all';
 const i=()=>lang==='es'?1:0;
 const col=k=>S.find(s=>s.k===k).c;
@@ -373,7 +407,7 @@ const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 
 function svcs(){
   document.getElementById('svcs').innerHTML=S.map(s=>`<div class="svc" style="--c:${s.c};--t:${s.t}"><div class="wrap">
-   <div><h3>${s.n[i()]}</h3><p>${s.d[i()]}</p><ul>${s.l.map(x=>`<li>${x[i()]}</li>`).join('')}</ul>
+   <div><h3${s.sm?' class="sm"':''}>${s.n[i()]}</h3><p>${s.d[i()]}</p><ul>${s.l.map(x=>`<li>${x[i()]}</li>`).join('')}</ul>
    <a class="btn ${s.b}" href="${wa(T[lang].wa1(s.n[i()].toLowerCase()))}" target="_blank" rel="noopener">${T[lang].ask}</a></div>
    <div class="art"><svg viewBox="0 0 400 400" aria-hidden="true">${s.art}</svg></div></div></div>`).join('');
 }
