@@ -97,10 +97,14 @@ nav a{text-decoration:none;padding:8px 0}nav a:hover{text-decoration:underline}
 .grid figure{margin:0;position:relative;border-radius:8px;overflow:hidden;background:var(--band);display:grid;place-items:center;color:var(--soft);font-size:15px;text-align:center}
 .grid.full figure:nth-child(1){grid-column:span 2;grid-row:span 2}
 .grid.full figure:nth-child(6){grid-column:span 2}
+.chips[hidden]{display:none}
+.lead+.chips[hidden]+.grid{margin-top:28px}
+.grid.duo figure{grid-row:span 2}
+.grid.duo figure:nth-child(1){grid-column:span 3}
 .grid figure::before{content:"";position:absolute;left:0;top:0;width:100%;height:8px;background:var(--c)}
 .grid img{width:100%;height:100%;object-fit:cover}
 .grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;text-align:left;font-weight:650}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.full figure:nth-child(6){grid-column:auto}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.full figure:nth-child(6){grid-column:auto}.grid.duo figure:nth-child(n){grid-column:1/-1}.grid.duo figure:nth-child(2){grid-row:span 3}}
 
 .why{background:var(--band)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:40px;background:var(--line);border:2px solid var(--line)}
@@ -397,7 +401,10 @@ Object.assign(T.ca,{all:"Tots",other:"Altres / no ho sé",foto:"Foto pendent",as
 wa:(n,p,s,m)=>`Hola, sóc ${n} (${p}). Voldria demanar pressupost de ${s}: ${m}`,wa1:s=>`Hola, voldria demanar pressupost de ${s}.`});
 
 /* galería: añade fotos aquí, p. ej. {src:"img/galeria/bany-1.jpg",s:"reforma",ca:"Bany reformat",es:"Baño reformado"} */
-const fotos=[];
+const fotos=[
+ {src:"img/galeria/reforma-salon.jpg",s:"reforma",ca:"Reforma de sala d'estar",es:"Reforma de salón"},
+ {src:"img/galeria/reforma-bano.jpg",s:"reforma",ca:"Reforma de bany",es:"Reforma de baño",pos:"50% 85%"}
+];
 const huecos=['reforma','aigua','llum','calor','clima','reforma','llum','calor'];
 let lang='ca',filt='all';
 const i=()=>lang==='es'?1:0;
@@ -412,11 +419,16 @@ function svcs(){
    <div class="art"><svg viewBox="0 0 400 400" aria-hidden="true">${s.art}</svg></div></div></div>`).join('');
 }
 function gal(){
-  document.getElementById('chips').innerHTML=[['all',T[lang].all],...S.map(s=>[s.k,s.n[i()]])].map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===filt}">${n}</button>`).join('');
+  /* con fotos, solo salen los filtros que tienen alguna; con un único servicio no hay filtros */
+  const cats=fotos.length?S.filter(s=>fotos.some(f=>f.s===s.k)):S;
+  const chips=document.getElementById('chips');
+  chips.hidden=cats.length<2;
+  chips.innerHTML=[['all',T[lang].all],...cats.map(s=>[s.k,s.n[i()]])].map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===filt}">${n}</button>`).join('');
   const items=(fotos.length?fotos:huecos.map(s=>({s}))).filter(f=>filt==='all'||f.s===filt);
   const g=document.getElementById('grid');
-  g.classList.toggle('full',filt==='all');
-  g.innerHTML=items.map(f=>`<figure style="--c:${col(f.s)}">${f.src?`<img src="${esc(f.src)}" alt="${esc(f[lang]||'')}" loading="lazy"><figcaption>${esc(f[lang]||'')}</figcaption>`:T[lang].foto}</figure>`).join('');
+  g.classList.toggle('duo',fotos.length===2);
+  g.classList.toggle('full',filt==='all'&&fotos.length!==2);
+  g.innerHTML=items.map(f=>`<figure style="--c:${col(f.s)}">${f.src?`<img src="${esc(f.src)}" alt="${esc(f[lang]||'')}" loading="lazy"${f.pos?` style="object-position:${esc(f.pos)}"`:''}><figcaption>${esc(f[lang]||'')}</figcaption>`:T[lang].foto}</figure>`).join('');
 }
 function sel(){
   document.getElementById('srv').innerHTML=[...S.map(s=>s.n[i()]),T[lang].other].map(n=>`<option>${n}</option>`).join('');
